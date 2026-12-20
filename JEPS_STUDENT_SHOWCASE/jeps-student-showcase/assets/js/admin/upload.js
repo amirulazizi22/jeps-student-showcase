@@ -208,8 +208,8 @@ function validate(d) {
   if (d.TAJUK_KARYA.length < 3) mark('#f-title', 'Tajuk karya sekurang-kurangnya 3 aksara.');
   if (!d.KOD_SUBJEK) mark('#f-subj', 'Pilih subjek.');
   if (!d.KATEGORI) mark('#f-cat', 'Pilih kategori.');
-  if (!d.TARIKH_KARYA) mark('#f-date', 'Isi tarikh karya.');
-  else if (d.TARIKH_KARYA > $('#f-date').max) mark('#f-date', 'Tarikh karya tidak boleh pada masa hadapan.');
+  if (!d.TARIKH_KARYA) mark('#f-date', 'Isi tarikh penghantaran.');
+  else if (d.TARIKH_KARYA > $('#f-date').max) mark('#f-date', 'Tarikh penghantaran tidak boleh pada masa hadapan.');
   if (d.DESKRIPSI.length < 10) mark('#f-desc', 'Deskripsi sekurang-kurangnya 10 aksara.');
   if (!images.length) { errors.push('Muat naik sekurang-kurangnya satu imej.'); $('#img-err').textContent = 'Sekurang-kurangnya satu imej diperlukan.'; }
   if (d.STATUS === 'PUBLISHED') {

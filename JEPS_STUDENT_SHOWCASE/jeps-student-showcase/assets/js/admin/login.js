@@ -1,63 +1,95 @@
-/** admin/login.js — Log masuk dengan Google Identity Services (Sign in with Google) */
+/** admin/login.js — Log masuk dengan kod 6 digit yang dihantar ke emel admin */
 import { $, esc, getToken, getUser, setSession } from './core.js';
 
 const msg = $('#login-msg');
 const status = $('#login-status');
+const emailForm = $('#email-form');
+const codeForm = $('#code-form');
 const q = new URLSearchParams(location.search);
+let email = '';
+let timer = null;
 
-const show = (text, type = 'error') => { msg.innerHTML = `<div class="alert alert-${type}">${esc(text)}</div>`; };
+const show = (text, type = 'error') => { msg.innerHTML = text ? `<div class="alert alert-${type}">${esc(text)}</div>` : ''; };
 
 if (q.get('expired')) show('Sesi anda telah tamat. Sila log masuk semula.', 'warn');
 if (q.get('logout')) show('Anda telah log keluar.', 'ok');
 if (getToken() && getUser() && !q.get('expired') && !q.get('logout')) location.replace('dashboard.html');
 
-async function onCredential(resp) {
-  status.textContent = 'Mengesahkan akaun…';
-  msg.innerHTML = '';
+async function post(body) {
+  let res;
   try {
-    const res = await fetch('/api/admin', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'login', credential: resp.credential })
-    });
-    const json = await res.json().catch(() => ({ success: false, message: 'Respons pelayan tidak sah.' }));
-    if (!json.success) throw new Error(json.message);
-    setSession(json.data.token, json.data.user);
+    res = await fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  } catch { throw new Error('Tidak dapat menghubungi pelayan. Semak sambungan internet.'); }
+  const json = await res.json().catch(() => ({ success: false, message: 'Respons pelayan tidak sah.' }));
+  if (!json.success) throw new Error(json.message || 'Ralat tidak diketahui.');
+  return json.data;
+}
+
+function startResendTimer(sec = 60) {
+  const btn = $('#resend');
+  clearInterval(timer);
+  btn.disabled = true;
+  let left = sec;
+  btn.textContent = `Hantar semula (${left}s)`;
+  timer = setInterval(() => {
+    left -= 1;
+    if (left <= 0) { clearInterval(timer); btn.disabled = false; btn.textContent = 'Hantar semula kod'; }
+    else btn.textContent = `Hantar semula (${left}s)`;
+  }, 1000);
+}
+
+async function sendCode() {
+  const btn = $('button[type=submit]', emailForm);
+  btn.disabled = true;
+  status.textContent = 'Menghantar kod…';
+  show('');
+  try {
+    await post({ action: 'requestCode', email });
+    emailForm.hidden = true;
+    codeForm.hidden = false;
+    $('#code-info').textContent = `Jika ${email} berdaftar sebagai admin, kod 6 digit telah dihantar. Semak peti masuk (dan folder Spam). Kod sah 10 minit.`;
+    $('#l-code').value = '';
+    $('#l-code').focus();
+    startResendTimer();
+  } catch (err) {
+    show(err.message);
+  } finally {
+    btn.disabled = false;
+    status.textContent = '';
+  }
+}
+
+emailForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  email = $('#l-email').value.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { show('Sila masukkan alamat emel yang sah.'); return; }
+  sendCode();
+});
+
+codeForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const code = $('#l-code').value.replace(/\D/g, '');
+  if (code.length !== 6) { show('Kod mesti 6 digit.'); return; }
+  const btn = $('button[type=submit]', codeForm);
+  btn.disabled = true;
+  status.textContent = 'Mengesahkan kod…';
+  show('');
+  try {
+    const d = await post({ action: 'verifyCode', email, code });
+    setSession(d.token, d.user);
     status.textContent = 'Berjaya! Membuka dashboard…';
     location.replace('dashboard.html');
   } catch (err) {
     status.textContent = '';
-    show(err.message || 'Log masuk gagal.');
+    show(err.message);
+    btn.disabled = false;
+    $('#l-code').select();
   }
-}
+});
 
-function loadScript(src) {
-  return new Promise((resolve, reject) => {
-    const s = document.createElement('script');
-    s.src = src; s.async = true; s.defer = true;
-    s.onload = resolve; s.onerror = () => reject(new Error('Gagal memuatkan Google Sign-In. Semak sambungan internet.'));
-    document.head.appendChild(s);
-  });
-}
-
-async function init() {
-  try {
-    const cfgRes = await fetch('/api/admin', { headers: { Accept: 'application/json' } });
-    const cfg = await cfgRes.json();
-    if (!cfg?.data?.clientId) throw new Error('GOOGLE_CLIENT_ID belum ditetapkan dalam Netlify. Rujuk panduan pemasangan.');
-    await loadScript('https://accounts.google.com/gsi/client');
-    google.accounts.id.initialize({
-      client_id: cfg.data.clientId,
-      callback: onCredential,
-      auto_select: false,
-      cancel_on_tap_outside: true,
-      ux_mode: 'popup',
-      hd: cfg.data.allowedDomain || undefined
-    });
-    google.accounts.id.renderButton($('#gsi-btn'), { theme: 'filled_blue', size: 'large', shape: 'pill', text: 'signin_with', width: 300, locale: 'ms' });
-  } catch (err) {
-    show(err.message || 'Konfigurasi log masuk tidak lengkap.');
-  }
-}
-
-init();
+$('#l-code').addEventListener('input', (e) => {
+  e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6);
+  if (e.target.value.length === 6) codeForm.requestSubmit();
+});
+$('#resend').addEventListener('click', sendCode);
+$('#change-email').addEventListener('click', () => { codeForm.hidden = true; emailForm.hidden = false; clearInterval(timer); $('#l-email').focus(); });
