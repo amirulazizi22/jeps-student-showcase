@@ -10,9 +10,9 @@ assets/css    style.css (awam), admin.css
 assets/js     api.js, ui.js, home/gallery/artwork/portfolio/subject/featured.js
 assets/js/admin  core.js, login.js, dashboard.js, artworks.js, upload.js, students.js, settings.js, logs.js
 netlify/functions  public-api.js, admin-api.js
-netlify/lib        gas.js (HMAC, sesi, pengesahan Google ID token)
+netlify/lib        gas.js (HMAC & sesi)
 netlify.toml       redirect /api/*, header keselamatan (CSP)
 ```
 
-Env diperlukan: `GAS_URL`, `GAS_SHARED_SECRET`, `SESSION_SECRET`, `GOOGLE_CLIENT_ID` (pilihan: `ALLOWED_EMAIL_DOMAIN`).
+Env diperlukan: `GAS_URL`, `GAS_SHARED_SECRET`, `SESSION_SECRET` (pilihan: `ALLOWED_EMAIL_DOMAIN`). Log masuk admin: kod 6 digit ke emel.
 Panduan penuh: lihat folder `docs/` dalam pakej.
