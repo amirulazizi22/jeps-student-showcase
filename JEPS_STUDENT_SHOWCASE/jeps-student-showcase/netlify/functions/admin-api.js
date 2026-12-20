@@ -1,13 +1,14 @@
 /**
  * admin-api.js — Gerbang API admin
- *   GET  /api/admin                     -> konfigurasi awam (Google Client ID)
- *   POST /api/admin {action:'login', credential}  -> sahkan Google ID token, semak allowlist, keluarkan sesi
+ *   GET  /api/admin                                  -> status konfigurasi
+ *   POST /api/admin {action:'requestCode', email}     -> Apps Script hantar kod 6 digit ke emel admin
+ *   POST /api/admin {action:'verifyCode', email, code}-> sahkan kod, keluarkan sesi (8 jam)
  *   POST /api/admin {action, params} + Authorization: Bearer <token>
  *
  * Emel admin TIDAK pernah diambil dari badan permintaan — hanya dari sesi yang ditandatangani.
  * Apps Script menyemak semula allowlist & peranan bagi setiap tindakan.
  */
-const { callGas, fromGas, json, fail, clientIp, rateLimit, signSession, verifySession, verifyGoogleIdToken, HttpError } = require('../lib/gas');
+const { callGas, fromGas, json, fail, clientIp, rateLimit, signSession, verifySession, HttpError } = require('../lib/gas');
 
 const ACTIONS = new Set([
   'getAdminDashboard', 'getFormOptions', 'getAdminArtworks', 'getAdminArtwork',
@@ -25,7 +26,7 @@ exports.handler = async (event) => {
     if (event.httpMethod === 'GET') {
       return json(200, {
         success: true, message: 'OK',
-        data: { clientId: process.env.GOOGLE_CLIENT_ID || '', allowedDomain: process.env.ALLOWED_EMAIL_DOMAIN || '' }
+        data: { mode: 'email-code', configured: !!(process.env.GAS_URL && process.env.GAS_SHARED_SECRET && process.env.SESSION_SECRET), allowedDomain: process.env.ALLOWED_EMAIL_DOMAIN || '' }
       });
     }
     if (event.httpMethod !== 'POST') return fail(405, 'Kaedah tidak dibenarkan.');
@@ -36,13 +37,16 @@ exports.handler = async (event) => {
     try { body = JSON.parse(raw); } catch { return fail(400, 'Format JSON tidak sah.'); }
     const action = String(body.action || '');
 
-    /* ---------- Log masuk ---------- */
-    if (action === 'login') {
-      if (!rateLimit(`login:${ip}`, 15)) return fail(429, 'Terlalu banyak cubaan log masuk. Cuba lagi sebentar.');
-      const g = await verifyGoogleIdToken(body.credential);
-      const r = await callGas('adminLogin', {}, { actor: g.email, ip });
+    /* ---------- Log masuk dengan kod emel ---------- */
+    if (action === 'requestCode' || action === 'verifyCode') {
+      if (!rateLimit(`login:${ip}`, 20)) return fail(429, 'Terlalu banyak cubaan log masuk. Cuba lagi sebentar.');
+      const email = String(body.email || '').trim().toLowerCase().slice(0, 200);
+      const domain = (process.env.ALLOWED_EMAIL_DOMAIN || '').trim().toLowerCase();
+      if (domain && !email.endsWith('@' + domain)) return fail(403, `Hanya emel @${domain} dibenarkan.`);
+      if (action === 'requestCode') return fromGas(await callGas('requestLoginCode', { email }, { ip }));
+      const r = await callGas('verifyLoginCode', { email, code: String(body.code || '').slice(0, 10) }, { ip });
       if (!r.success) return fromGas(r);
-      const user = { email: r.data.email, name: r.data.name || g.name, role: r.data.role, picture: g.picture };
+      const user = { email: r.data.email, name: r.data.name, role: r.data.role };
       const token = signSession({ email: user.email, role: user.role });
       return json(200, { success: true, message: 'Log masuk berjaya', data: { token, user, expiresIn: 8 * 3600 } });
     }
