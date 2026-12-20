@@ -57,7 +57,7 @@ function render(d) {
         <div><dt>Kelas</dt><dd>${esc(d.kelas)}</dd></div>
         <div><dt>Subjek</dt><dd><a href="subject.html?kod=${encodeURIComponent(d.subjectCode)}">${esc(d.subject)}</a></dd></div>
         <div><dt>Kategori</dt><dd><a href="gallery.html?kategori=${encodeURIComponent(d.category)}">${esc(d.category)}</a></dd></div>
-        <div><dt>Tarikh karya</dt><dd>${esc(fmtDate(d.created))}</dd></div>
+        <div><dt>Tarikh penghantaran</dt><dd>${esc(fmtDate(d.created))}</dd></div>
         <div><dt>Dimuat naik</dt><dd>${esc(fmtDate(d.uploaded))}</dd></div>
       </dl>
       ${d.description ? `<div class="prose-block"><h2>Tentang Karya</h2><p>${esc(d.description)}</p></div>` : ''}
