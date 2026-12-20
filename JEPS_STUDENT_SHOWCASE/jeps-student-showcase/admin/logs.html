@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Log Aktiviti — JEPS Admin</title>
+  <link rel="icon" href="../assets/images/logo-sk-jalan-empat.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+  <div id="page" hidden>
+    <section class="card">
+      <div class="card-head"><h2>Log aktiviti pentadbir</h2><span class="cell-sub">Rekod dari LOG_AKTIVITI (terbaru dahulu)</span></div>
+      <form class="filters" id="filters" role="search">
+        <input class="input" type="search" name="q" placeholder="Cari emel, ID rekod atau keterangan…" aria-label="Cari log">
+        <select class="select" name="action" aria-label="Jenis tindakan"><option value="">Semua tindakan</option></select>
+      </form>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Masa</th><th>Pentadbir</th><th>Tindakan</th><th>Rekod</th><th>Keterangan</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+      <div class="pager" id="pager"></div>
+    </section>
+  </div>
+  <script type="module" src="../assets/js/admin/logs.js"></script>
+</body>
+</html>

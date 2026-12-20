@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Urus Murid — JEPS Admin</title>
+  <link rel="icon" href="../assets/images/logo-sk-jalan-empat.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+  <div id="page" hidden>
+    <div class="alert alert-info">
+      <strong>Persetujuan awam (PUBLIC_CONSENT)</strong> mesti <strong>YA</strong> sebelum karya murid boleh diterbitkan.
+      Menukar kepada <strong>TIDAK</strong> akan menarik balik persetujuan dan <strong>menyahterbit semua karya</strong> murid tersebut secara automatik.
+      <br><strong>Status paparan</strong>: PENUH = nama penuh · SINGKATAN = cth. "Aisyah N. A." · SEMBUNYI = "Murid Tahun 4" (tiada portfolio awam).
+    </div>
+    <section class="card">
+      <div class="card-head"><h2>Senarai murid</h2>
+        <div class="btn-row" id="admin-actions" hidden>
+          <button class="btn btn-outline" id="btn-import">Import CSV</button>
+          <button class="btn btn-gold" id="btn-add">+ Tambah murid</button>
+        </div>
+      </div>
+      <form class="filters" id="filters" role="search">
+        <input class="input" type="search" name="q" placeholder="Cari nama atau ID murid…" aria-label="Cari murid">
+        <select class="select" name="tahun" aria-label="Tahun"><option value="">Semua tahun</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+        <select class="select" name="kelas" aria-label="Kelas"><option value="">Semua kelas</option></select>
+        <select class="select" name="consent" aria-label="Persetujuan"><option value="">Semua persetujuan</option><option value="YA">Ada persetujuan</option><option value="TIDAK">Tiada persetujuan</option></select>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Murid</th><th>Tahun / Kelas</th><th>Status</th><th>Paparan</th><th>Persetujuan awam</th><th>Karya</th><th style="text-align:right">Tindakan</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="pager" id="pager"></div>
+    </section>
+  </div>
+  <script type="module" src="../assets/js/admin/students.js"></script>
+</body>
+</html>

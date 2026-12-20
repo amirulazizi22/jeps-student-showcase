@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Dashboard — JEPS Admin</title>
+  <link rel="icon" href="../assets/images/logo-sk-jalan-empat.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+  <div id="page" hidden>
+    <div id="welcome" class="alert alert-info"></div>
+    <div class="stat-cards" id="stats">
+      <div class="stat-card"><div class="v">—</div><div class="l">Memuatkan…</div></div>
+    </div>
+    <div class="grid-2">
+      <section class="card">
+        <div class="card-head"><h2>Karya dikemas kini terkini</h2><a class="btn btn-outline btn-sm" href="artworks.html">Semua karya</a></div>
+        <div class="table-wrap"><table><thead><tr><th>Karya</th><th>Status</th><th>Kemas kini</th></tr></thead><tbody id="recent">
+        </tbody></table></div>
+      </section>
+      <section class="card">
+        <div class="card-head"><h2>Tindakan pantas</h2></div>
+        <div class="btn-row" style="margin-bottom:1.4rem">
+          <a class="btn btn-gold" href="upload.html">+ Tambah karya baharu</a>
+          <a class="btn btn-outline" href="students.html">Urus murid</a>
+          <a class="btn btn-outline" href="artworks.html?status=DRAFT">Semak draf</a>
+        </div>
+        <div id="consent-alert"></div>
+        <div id="logs-box" hidden>
+          <div class="card-head"><h2>Aktiviti terkini</h2><a class="btn btn-outline btn-sm" href="logs.html">Log penuh</a></div>
+          <div class="table-wrap"><table><tbody id="logs"></tbody></table></div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script type="module" src="../assets/js/admin/dashboard.js"></script>
+</body>
+</html>

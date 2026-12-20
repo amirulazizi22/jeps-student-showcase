@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JEPS Student Showcase — SK Jalan Empat</title>
+  <meta name="description" content="Galeri digital SK Jalan Empat, Bandar Baru Bangi: projek, folio, lukisan, seni digital dan inovasi STEM murid. Every Student Has a Story to Tell.">
+  <meta property="og:title" content="JEPS Student Showcase">
+  <meta property="og:description" content="Showcasing Creativity, Celebrating Learning, Inspiring Excellence.">
+  <meta name="theme-color" content="#14243A">
+  <link rel="icon" href="assets/images/logo-sk-jalan-empat.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Langkau ke kandungan</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg" id="hero-bg" role="presentation"></div>
+      <div class="container hero-content">
+        <div class="school-id school-id--hero">
+          <img src="assets/images/logo-sk-jalan-empat.png" alt="Logo Sekolah Kebangsaan Jalan Empat" width="110" height="92">
+          <div><strong>SEKOLAH KEBANGSAAN JALAN EMPAT</strong><span>Cikgu AMIRUL AZIZI AMER</span></div>
+        </div>
+        <h1 id="hero-title"><span data-s="SITE_TITLE">JEPS STUDENT SHOWCASE</span></h1>
+        <p class="hero-tagline" data-s="TAGLINE">Every Student Has a Story to Tell.</p>
+        <p class="hero-sub" data-s="INTRO">Galeri digital rasmi SK Jalan Empat yang meraikan hasil pembelajaran, kreativiti dan perkembangan setiap murid.</p>
+        <div class="hero-actions">
+          <a href="gallery.html" class="btn btn--gold">Terokai Galeri <span aria-hidden="true">→</span></a>
+          <a href="featured.html" class="btn btn--ghost">Karya Pilihan</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATISTIK -->
+    <section class="stats" aria-label="Statistik galeri">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat"><div class="stat-value" data-stat="artworks">—</div><div class="stat-label">Jumlah Karya</div></div>
+          <div class="stat"><div class="stat-value" data-stat="students">—</div><div class="stat-label">Murid Terlibat</div></div>
+          <div class="stat"><div class="stat-value" data-stat="classes">—</div><div class="stat-label">Kelas</div></div>
+          <div class="stat"><div class="stat-value" data-stat="subjects">—</div><div class="stat-label">Subjek</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PILIHAN -->
+    <section class="section" aria-labelledby="featured-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Dipilih oleh guru</span><h2 id="featured-title">Karya Pilihan</h2><p>Hasil kerja yang menonjolkan kreativiti, ketekunan dan pembelajaran bermakna.</p></div>
+          <a class="link-arrow" href="featured.html">Lihat semua pilihan →</a>
+        </div>
+        <div class="masonry" id="featured-grid"></div>
+      </div>
+    </section>
+
+    <!-- TERKINI -->
+    <section class="section section--white" aria-labelledby="latest-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Baru dimuat naik</span><h2 id="latest-title">Karya Terkini</h2></div>
+          <a class="link-arrow" href="gallery.html">Buka galeri penuh →</a>
+        </div>
+        <div class="masonry" id="latest-grid"></div>
+      </div>
+    </section>
+
+    <!-- KATEGORI -->
+    <section class="section section--navy" aria-labelledby="cat-title">
+      <div class="container">
+        <div class="section-head reveal"><div><span class="eyebrow">Terokai mengikut</span><h2 id="cat-title">Kategori Karya</h2></div></div>
+        <div class="chips" id="category-list"></div>
+        <div class="section-head reveal" style="margin-top:3.5rem"><div><span class="eyebrow">Terokai mengikut</span><h2>Tahun &amp; Kelas</h2></div></div>
+        <div class="year-grid" id="year-list"></div>
+      </div>
+    </section>
+
+    <!-- SUBJEK -->
+    <section class="section" aria-labelledby="subj-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Terokai mengikut</span><h2 id="subj-title">Subjek</h2><p>Setiap mata pelajaran ada ceritanya — dari folio Sejarah hingga projek Sains.</p></div>
+          <a class="link-arrow" href="subject.html">Semua subjek →</a>
+        </div>
+        <div class="subject-grid" id="subject-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="assets/js/home.js"></script>
+</body>
+</html>

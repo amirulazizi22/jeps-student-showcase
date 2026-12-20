@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Log Masuk Admin — JEPS Student Showcase</title>
+  <link rel="icon" href="../assets/images/logo-sk-jalan-empat.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+  <div class="login-page">
+    <section class="login-art" aria-hidden="true">
+      <a class="sb-brand" href="../index.html" style="padding:0"><img class="sb-logo" src="../assets/images/logo-sk-jalan-empat.png" alt="Logo SK Jalan Empat" width="48" height="40"><span><strong>JEPS Student Showcase</strong><small>Panel Pentadbir</small></span></a>
+      <div style="position:relative;z-index:1">
+        <h1>Every Student Has<br>a Story to <em>Tell.</em></h1>
+        <p style="max-width:42ch;opacity:.8">Urus karya, portfolio dan persetujuan murid SK Jalan Empat dengan selamat — semuanya disimpan dalam Google Sheets &amp; Google Drive sekolah.</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:1rem;position:relative;z-index:1">
+        <img src="../assets/images/logo-sk-jalan-empat.png" alt="" width="84" height="70">
+        <div><strong style="color:#fff;letter-spacing:.06em;display:block">SEKOLAH KEBANGSAAN JALAN EMPAT</strong><span style="color:var(--gold);font-family:var(--serif);font-style:italic">Cikgu AMIRUL AZIZI AMER</span></div>
+      </div>
+    </section>
+
+    <main class="login-box">
+      <span style="font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dark);font-weight:600">Akses guru &amp; pentadbir</span>
+      <h2>Log masuk</h2>
+      <p>Gunakan akaun Google yang telah didaftarkan oleh Super Admin. Akaun yang tiada dalam senarai tidak akan dibenarkan masuk.</p>
+      <div id="login-msg" role="alert"></div>
+      <div id="gsi-btn"></div>
+      <p id="login-status" class="progress-text" aria-live="polite"></p>
+      <p style="font-size:.8rem;margin-top:2rem"><a href="../index.html">← Kembali ke laman awam</a></p>
+    </main>
+  </div>
+  <script type="module" src="../assets/js/admin/login.js"></script>
+</body>
+</html>

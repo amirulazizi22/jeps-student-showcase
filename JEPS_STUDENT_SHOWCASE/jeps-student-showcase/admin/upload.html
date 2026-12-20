@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Tambah Karya — JEPS Admin</title>
+  <link rel="icon" href="../assets/images/logo-sk-jalan-empat.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+  <div id="page" hidden>
+    <div id="form-loading" class="card"><div class="skel" style="width:40%"></div><div class="skel" style="margin-top:1rem"></div><div class="skel" style="margin-top:1rem;width:70%"></div></div>
+    <form id="art-form" novalidate hidden>
+      <!-- A. Murid -->
+      <section class="card">
+        <div class="card-head"><h2>A. Maklumat Murid</h2><span class="cell-sub">Data murid dari DATA_MURID</span></div>
+        <div class="grid-2">
+          <div class="student-picker">
+            <div class="field"><label for="stu-filter">Cari murid <span class="req">*</span></label>
+              <input class="input" id="stu-filter" type="search" placeholder="Taip nama, kelas atau ID…" autocomplete="off"></div>
+            <div class="field"><label for="stu-select" class="sr-only">Senarai murid</label>
+              <select class="select" id="stu-select" name="ID_MURID" size="8" required aria-describedby="stu-help"></select>
+              <span class="hint" id="stu-help">Murid tiada dalam senarai? Tambah di <a href="students.html">Urus Murid</a>.</span></div>
+          </div>
+          <div>
+            <div class="student-info">
+              <div class="field"><label for="i-id">ID murid</label><input class="input" id="i-id" readonly></div>
+              <div class="field"><label for="i-tahun">Tahun</label><input class="input" id="i-tahun" readonly></div>
+              <div class="field"><label for="i-kelas">Kelas</label><input class="input" id="i-kelas" readonly></div>
+            </div>
+            <div id="consent-info"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- B. Karya -->
+      <section class="card">
+        <div class="card-head"><h2>B. Maklumat Karya</h2></div>
+        <div class="field"><label for="f-title">Tajuk karya <span class="req">*</span></label>
+          <input class="input" id="f-title" name="TAJUK_KARYA" required minlength="3" maxlength="150" placeholder="Cth: Model Sistem Suria dari Bahan Kitar Semula"></div>
+        <div class="grid-3">
+          <div class="field"><label for="f-subj">Subjek <span class="req">*</span></label><select class="select" id="f-subj" name="KOD_SUBJEK" required></select></div>
+          <div class="field"><label for="f-cat">Kategori <span class="req">*</span></label><select class="select" id="f-cat" name="KATEGORI" required></select></div>
+          <div class="field"><label for="f-date">Tarikh karya <span class="req">*</span></label><input class="input" id="f-date" name="TARIKH_KARYA" type="date" required></div>
+        </div>
+        <div class="field"><label for="f-desc">Deskripsi <span class="req">*</span></label>
+          <textarea class="textarea" id="f-desc" name="DESKRIPSI" required minlength="10" maxlength="3000" placeholder="Ceritakan karya ini: apa yang dihasilkan, bagaimana, bahan yang digunakan…"></textarea>
+          <span class="hint"><span data-count="f-desc">0</span>/3000</span></div>
+        <div class="grid-2">
+          <div class="field"><label for="f-obj">Objektif pembelajaran</label>
+            <textarea class="textarea" id="f-obj" name="OBJEKTIF" maxlength="1500" placeholder="Cth: Murid dapat menerangkan susunan planet dalam Sistem Suria."></textarea></div>
+          <div class="field"><label for="f-skill">Kemahiran dikembangkan</label>
+            <textarea class="textarea" id="f-skill" name="KEMAHIRAN" maxlength="1000" placeholder="Pisahkan dengan koma. Cth: Kreativiti, Kolaborasi, Pemikiran kritis"></textarea></div>
+        </div>
+      </section>
+
+      <!-- C. Media -->
+      <section class="card">
+        <div class="card-head"><h2>C. Imej Karya</h2><span class="cell-sub">JPG, PNG atau WEBP · maks 8MB setiap satu · maks 5 imej</span></div>
+        <label class="dropzone" id="dropzone" tabindex="0">
+          <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp" multiple hidden>
+          <strong>Klik atau seret imej ke sini</strong>
+          <p>Imej pertama menjadi imej utama. Imej akan dioptimumkan secara automatik sebelum dimuat naik.</p>
+        </label>
+        <div class="previews" id="previews" aria-live="polite"></div>
+        <div class="err-text" id="img-err"></div>
+      </section>
+
+      <!-- D. Penerbitan -->
+      <section class="card">
+        <div class="card-head"><h2>D. Penerbitan</h2></div>
+        <div class="field"><span class="lbl">Status</span>
+          <div class="radio-row" role="radiogroup" aria-label="Status">
+            <label class="radio-pill"><input type="radio" name="STATUS" value="DRAFT" checked><span>Draf</span></label>
+            <label class="radio-pill"><input type="radio" name="STATUS" value="PUBLISHED"><span>Diterbitkan</span></label>
+            <label class="radio-pill"><input type="radio" name="STATUS" value="ARCHIVED"><span>Arkib</span></label>
+          </div>
+          <span class="hint" id="status-hint"></span></div>
+        <div class="field" id="featured-field"><label for="f-feat">Karya pilihan (Featured)</label>
+          <select class="select" id="f-feat" name="FEATURED" style="max-width:320px"></select></div>
+        <label class="check" style="margin-top:.5rem"><input type="checkbox" name="PERSETUJUAN" id="f-consent">
+          <span><strong>Saya mengesahkan</strong> persetujuan ibu bapa/penjaga telah diperoleh untuk memaparkan karya ini kepada umum. <span class="cell-sub">(Wajib untuk status Diterbitkan)</span></span></label>
+      </section>
+
+      <div class="sticky-actions">
+        <span class="progress-text" id="progress" aria-live="polite"></span>
+        <div class="btn-row">
+          <a class="btn btn-outline" href="artworks.html">Batal</a>
+          <button class="btn btn-primary" type="submit" id="submit-btn">Simpan karya</button>
+        </div>
+      </div>
+    </form>
+  </div>
+  <script type="module" src="../assets/js/admin/upload.js"></script>
+</body>
+</html>
