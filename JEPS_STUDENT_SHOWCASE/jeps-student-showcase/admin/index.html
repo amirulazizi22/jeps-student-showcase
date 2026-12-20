@@ -28,9 +28,23 @@
     <main class="login-box">
       <span style="font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dark);font-weight:600">Akses guru &amp; pentadbir</span>
       <h2>Log masuk</h2>
-      <p>Gunakan akaun Google yang telah didaftarkan oleh Super Admin. Akaun yang tiada dalam senarai tidak akan dibenarkan masuk.</p>
+      <p>Masukkan emel yang didaftarkan oleh Super Admin. Kod log masuk 6 digit akan dihantar ke emel tersebut.</p>
       <div id="login-msg" role="alert"></div>
-      <div id="gsi-btn"></div>
+      <form id="email-form" novalidate>
+        <div class="field"><label for="l-email">Emel</label>
+          <input class="input" id="l-email" type="email" autocomplete="email" required placeholder="nama@moe-dl.edu.my" maxlength="200"></div>
+        <button class="btn btn-primary" type="submit" style="width:100%;height:46px">Hantar kod log masuk</button>
+      </form>
+      <form id="code-form" novalidate hidden>
+        <p class="progress-text" id="code-info"></p>
+        <div class="field"><label for="l-code">Kod 6 digit</label>
+          <input class="input" id="l-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required placeholder="••••••" style="font-size:1.6rem;letter-spacing:.5em;text-align:center;height:56px"></div>
+        <button class="btn btn-primary" type="submit" style="width:100%;height:46px">Log masuk</button>
+        <div class="btn-row" style="justify-content:space-between;margin-top:.8rem">
+          <button class="btn btn-ghost btn-sm" type="button" id="change-email">← Tukar emel</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="resend" disabled>Hantar semula kod</button>
+        </div>
+      </form>
       <p id="login-status" class="progress-text" aria-live="polite"></p>
       <p style="font-size:.8rem;margin-top:2rem"><a href="../index.html">← Kembali ke laman awam</a></p>
     </main>
